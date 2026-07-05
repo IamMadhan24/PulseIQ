@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 font-sans;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans tracking-tight text-white font-semibold;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphic Card styling */
+  .glass-card {
+    @apply bg-zinc-900/60 border border-zinc-800/80 backdrop-blur-md rounded-xl shadow-xl transition-all duration-300;
+  }
+
+  .glass-card-hover {
+    @apply hover:bg-zinc-900/80 hover:border-zinc-700/60 hover:shadow-brand-500/5 hover:shadow-2xl hover:-translate-y-0.5;
+  }
+
+  /* Linear backdrop grid overlay */
+  .bg-grid-pattern {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  }
+
+  /* Glowing bullet points or badges */
+  .glow-text-indigo {
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+  }
+
+  .glow-border-brand {
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.15);
+  }
+}
+
+/* React Flow custom styling to match our dark premium theme */
+.react-flow__node-custom {
+  @apply rounded-xl border p-4 shadow-xl backdrop-blur-md text-left transition-all duration-300;
+}
+
+.react-flow__edge-path {
+  @apply stroke-zinc-700;
+  stroke-width: 2.5px;
+  transition: stroke 0.3s, stroke-width 0.3s;
+}
+
+.react-flow__edge.active .react-flow__edge-path {
+  @apply stroke-brand-500;
+  stroke-width: 4px;
+}
+
+.react-flow__controls {
+  @apply border border-zinc-800 rounded-lg overflow-hidden bg-zinc-900/90 shadow-2xl !important;
+}
+
+.react-flow__controls-button {
+  @apply bg-zinc-900 text-zinc-400 border-zinc-800 hover:bg-zinc-800 hover:text-zinc-100 !important;
+  border-bottom: 1px solid rgb(39, 39, 42) !important;
+}
+
+.react-flow__attribution {
+  @apply text-[10px] text-zinc-600 bg-transparent !important;
+}
+
+/* Custom chart tooltips styling */
+.recharts-default-tooltip {
+  @apply bg-zinc-900/95 border border-zinc-800 rounded-xl px-3 py-2 shadow-2xl backdrop-blur-md !important;
+}
+
+.recharts-tooltip-label {
+  @apply font-semibold text-zinc-100 mb-1 !important;
+}
+
+.recharts-tooltip-item {
+  @apply py-0.5 text-xs font-medium !important;
+}
